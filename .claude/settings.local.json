@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./install.sh)",
+      "Bash(npm cache clean --force)",
+      "Bash(npm install)",
+      "Bash(npm install --legacy-peer-deps)",
+      "Bash(npm run start:all)",
+      "Bash(npm install @angular-architects/module-federation@^12.5.3 --save-dev --legacy-peer-deps)",
+      "Bash(npx ng serve --port 4200)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

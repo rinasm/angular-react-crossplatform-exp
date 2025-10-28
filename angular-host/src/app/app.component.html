@@ -1,0 +1,27 @@
+<div class="app-container">
+  <header class="header">
+    <div class="container">
+      <nav class="nav">
+        <div class="logo">
+          <h2>🏗️ Micro Frontend</h2>
+        </div>
+        <div class="nav-links">
+          <a routerLink="/home" routerLinkActive="active">Home</a>
+          <a routerLink="/angular" routerLinkActive="active">Angular Page</a>
+          <a routerLink="/react" routerLinkActive="active">React MFE</a>
+        </div>
+        <div class="user-info">
+          <app-user-badge></app-user-badge>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+
+  <app-notifications></app-notifications>
+</div>

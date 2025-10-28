@@ -1,0 +1,33 @@
+<div class="react-wrapper">
+  <div class="info-banner">
+    <span>⚛️ React 18 Micro Frontend loaded via Module Federation</span>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">
+    <div class="spinner"></div>
+    <p>Loading React MFE...</p>
+  </div>
+
+  <div *ngIf="hasError" class="error">
+    <h3>❌ Failed to Load React MFE</h3>
+    <p>{{ errorMessage }}</p>
+    <div class="error-details">
+      <p><strong>Possible reasons:</strong></p>
+      <ul>
+        <li>React MFE is not running (make sure to start it on port 3001)</li>
+        <li>Module Federation configuration issue</li>
+        <li>Network connectivity problem</li>
+      </ul>
+      <p><strong>To fix:</strong></p>
+      <ol>
+        <li>Make sure React MFE is running: <code>cd react-mfe && npm start</code></li>
+        <li>Wait for the React MFE to fully start</li>
+        <li>Click the retry button below</li>
+      </ol>
+    </div>
+    <button class="btn btn-primary" (click)="retry()">Retry Loading</button>
+  </div>
+
+  <!-- React MFE will be mounted here -->
+  <div id="react-mfe-container" [hidden]="isLoading || hasError"></div>
+</div>

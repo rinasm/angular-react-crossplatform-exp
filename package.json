@@ -1,0 +1,23 @@
+{
+  "name": "angular-react-mfe",
+  "version": "1.0.0",
+  "description": "Micro Frontend Architecture with Angular 12 Host and React 18 MFE",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && cd angular-host && npm install && cd ../react-mfe && npm install && cd ../shared && npm install",
+    "start:host": "cd angular-host && npm start",
+    "start:mfe": "cd react-mfe && npm start",
+    "start:all": "concurrently \"npm run start:host\" \"npm run start:mfe\"",
+    "build:host": "cd angular-host && npm run build",
+    "build:mfe": "cd react-mfe && npm run build",
+    "build:all": "npm run build:mfe && npm run build:host"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "~4.3.5"
+  },
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  }
+}

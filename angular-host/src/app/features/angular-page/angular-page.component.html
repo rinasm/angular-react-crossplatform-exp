@@ -1,0 +1,98 @@
+<div class="angular-page">
+  <h1>🅰️ Angular Page with RxJS State</h1>
+  <p class="subtitle">This page demonstrates Angular's RxJS-based state management and cross-framework communication.</p>
+
+  <div class="content-grid">
+    <!-- State Display -->
+    <div class="card">
+      <h2>Current Auth State (RxJS)</h2>
+      <div class="state-display" *ngIf="authState$ | async as authState">
+        <div class="state-row">
+          <strong>Authenticated:</strong>
+          <span [class.success]="authState.isAuthenticated" [class.error]="!authState.isAuthenticated">
+            {{ authState.isAuthenticated ? 'Yes' : 'No' }}
+          </span>
+        </div>
+        <div class="state-row" *ngIf="authState.user">
+          <strong>User:</strong>
+          <span>{{ authState.user.name }}</span>
+        </div>
+        <div class="state-row" *ngIf="authState.user">
+          <strong>Email:</strong>
+          <span>{{ authState.user.email }}</span>
+        </div>
+        <div class="state-row" *ngIf="authState.user">
+          <strong>Role:</strong>
+          <span class="role-badge">{{ authState.user.role }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="card">
+      <h2>Test Actions</h2>
+      <p>These actions will update the RxJS state and sync to React via the state bridge.</p>
+      <div class="action-buttons">
+        <button class="btn btn-primary" (click)="updateUser()">
+          Update User from Angular
+        </button>
+        <button class="btn btn-secondary" (click)="sendCustomEvent()">
+          Send Custom Event
+        </button>
+      </div>
+      <div class="info-box">
+        <strong>💡 Tip:</strong> Navigate to the React page and see how the state is synchronized!
+      </div>
+    </div>
+
+    <!-- Event History -->
+    <div class="card full-width">
+      <div class="card-header">
+        <h2>Event Bus History (Last 10)</h2>
+        <button class="btn btn-secondary btn-sm" (click)="clearHistory()">Clear History</button>
+      </div>
+      <div class="event-list" *ngIf="eventHistory.length > 0; else noEvents">
+        <div class="event-item" *ngFor="let event of eventHistory" [class]="'event-source-' + event.source">
+          <div class="event-header">
+            <span class="event-type">{{ event.type }}</span>
+            <span class="event-source">{{ event.source }}</span>
+            <span class="event-time">{{ event.timestamp | date:'short' }}</span>
+          </div>
+          <div class="event-data">
+            <pre>{{ event.data | json }}</pre>
+          </div>
+        </div>
+      </div>
+      <ng-template #noEvents>
+        <p class="no-events">No events recorded yet. Try performing some actions!</p>
+      </ng-template>
+    </div>
+  </div>
+
+  <!-- Technical Details -->
+  <div class="card">
+    <h2>How It Works</h2>
+    <div class="tech-details">
+      <div class="detail-item">
+        <h3>1. RxJS State Management</h3>
+        <p>Angular uses RxJS BehaviorSubjects to manage application state reactively.</p>
+        <code>authState$ = new BehaviorSubject&lt;AuthState&gt;(initialState)</code>
+      </div>
+      <div class="detail-item">
+        <h3>2. State Bridge Sync</h3>
+        <p>When state updates in Angular, it's automatically synced to the shared state bridge.</p>
+        <code>stateBridge.updateFromAngular('auth', authState)</code>
+      </div>
+      <div class="detail-item">
+        <h3>3. Event Bus Notification</h3>
+        <p>An event is dispatched via the event bus for React to pick up.</p>
+        <code>eventBus.dispatch('state:updated', update, 'angular')</code>
+      </div>
+      <div class="detail-item">
+        <h3>4. React Receives Update</h3>
+        <p>React listens to the event bus and updates its Redux store accordingly.</p>
+        <code>dispatch(updateAuthState(payload.data.value))</code>
+      </div>
+    </div>
+  </div>
+</div>

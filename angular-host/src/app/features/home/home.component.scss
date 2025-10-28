@@ -1,0 +1,189 @@
+.home {
+  .hero {
+    text-align: center;
+    padding: 3rem 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 12px;
+    margin-bottom: 3rem;
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .subtitle {
+      font-size: 1.5rem;
+      opacity: 0.9;
+      margin-bottom: 1rem;
+    }
+
+    .hero-description {
+      max-width: 700px;
+      margin: 0 auto;
+      opacity: 0.95;
+      font-size: 1.1rem;
+    }
+  }
+
+  .features {
+    margin-bottom: 3rem;
+
+    h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #333;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+
+      .feature-card {
+        text-align: center;
+        padding: 2rem;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s;
+
+        &:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+          font-size: 3rem;
+          margin-bottom: 1rem;
+        }
+
+        h3 {
+          color: #1976d2;
+          margin-bottom: 0.5rem;
+        }
+
+        p {
+          color: #666;
+          line-height: 1.6;
+        }
+      }
+    }
+  }
+
+  .patterns {
+    margin-bottom: 3rem;
+
+    h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #333;
+    }
+
+    .pattern-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+
+      .pattern-card {
+        h3 {
+          color: #1976d2;
+          margin-bottom: 0.5rem;
+        }
+
+        p {
+          color: #666;
+          margin-bottom: 1rem;
+        }
+
+        .example {
+          display: block;
+          background: #f5f5f5;
+          padding: 1rem;
+          border-radius: 4px;
+          border-left: 4px solid #1976d2;
+          font-family: 'Courier New', monospace;
+          font-size: 0.9rem;
+          color: #333;
+        }
+      }
+    }
+  }
+
+  .quick-start {
+    margin-bottom: 3rem;
+
+    h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #333;
+    }
+
+    .steps {
+      margin-bottom: 2rem;
+      padding-left: 2rem;
+
+      li {
+        margin-bottom: 1rem;
+        line-height: 1.6;
+        color: #666;
+
+        strong {
+          color: #333;
+        }
+      }
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+  }
+
+  .tech-stack {
+    margin-bottom: 3rem;
+
+    h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #333;
+    }
+
+    .tech-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+
+      .tech-column {
+        h3 {
+          color: #1976d2;
+          margin-bottom: 1rem;
+          font-size: 1.2rem;
+        }
+
+        ul {
+          list-style: none;
+          padding: 0;
+
+          li {
+            padding: 0.5rem 0;
+            color: #666;
+            border-bottom: 1px solid #eee;
+
+            &:last-child {
+              border-bottom: none;
+            }
+
+            &:before {
+              content: '✓ ';
+              color: #4caf50;
+              font-weight: bold;
+              margin-right: 0.5rem;
+            }
+          }
+        }
+      }
+    }
+  }
+}

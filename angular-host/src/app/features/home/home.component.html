@@ -1,0 +1,93 @@
+<div class="home">
+  <section class="hero">
+    <h1>🏗️ Micro Frontend Architecture</h1>
+    <p class="subtitle">Angular 12 Host + React 18 MFE</p>
+    <div class="hero-description">
+      <p>
+        This project demonstrates a production-ready micro frontend architecture
+        with runtime integration, state synchronization, and independent routing.
+      </p>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>Architecture Features</h2>
+    <div class="feature-grid">
+      <div class="feature-card" *ngFor="let feature of architectureFeatures">
+        <div class="feature-icon">{{ feature.icon }}</div>
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.description }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="patterns">
+    <h2>Data Sharing Patterns</h2>
+    <div class="pattern-list">
+      <div class="pattern-card card" *ngFor="let pattern of dataPatterns">
+        <h3>{{ pattern.title }}</h3>
+        <p>{{ pattern.description }}</p>
+        <code class="example">{{ pattern.example }}</code>
+      </div>
+    </div>
+  </section>
+
+  <section class="quick-start">
+    <h2>Quick Start</h2>
+    <div class="card">
+      <ol class="steps">
+        <li>
+          <strong>Navigate to Angular Page</strong> - See RxJS state management in action
+        </li>
+        <li>
+          <strong>Navigate to React MFE</strong> - See Redux Toolkit and React Router
+        </li>
+        <li>
+          <strong>Test State Sync</strong> - Login/logout from either app and see state sync
+        </li>
+        <li>
+          <strong>Check Console</strong> - See event bus messages and state updates
+        </li>
+      </ol>
+      <div class="cta-buttons">
+        <a routerLink="/angular" class="btn btn-primary">Go to Angular Page</a>
+        <a routerLink="/react" class="btn btn-secondary">Go to React MFE</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="tech-stack">
+    <h2>Technology Stack</h2>
+    <div class="card">
+      <div class="tech-columns">
+        <div class="tech-column">
+          <h3>Angular Host</h3>
+          <ul>
+            <li>Angular 12</li>
+            <li>RxJS 7</li>
+            <li>Angular Router</li>
+            <li>TypeScript</li>
+          </ul>
+        </div>
+        <div class="tech-column">
+          <h3>React MFE</h3>
+          <ul>
+            <li>React 18</li>
+            <li>Redux Toolkit</li>
+            <li>React Router v6</li>
+            <li>TypeScript</li>
+          </ul>
+        </div>
+        <div class="tech-column">
+          <h3>Integration</h3>
+          <ul>
+            <li>Webpack Module Federation</li>
+            <li>Custom Event Bus</li>
+            <li>RxJS-RTK Bridge</li>
+            <li>Shared Types</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

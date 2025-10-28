@@ -1,0 +1,15 @@
+<div class="user-badge">
+  <ng-container *ngIf="isAuthenticated$ | async; else notAuthenticated">
+    <div class="user-info" *ngIf="user$ | async as user">
+      <span class="avatar">{{ user.avatar || '👤' }}</span>
+      <div class="user-details">
+        <span class="user-name">{{ user.name }}</span>
+        <span class="user-role">{{ user.role }}</span>
+      </div>
+      <button class="btn btn-secondary btn-sm" (click)="logout()">Logout</button>
+    </div>
+  </ng-container>
+  <ng-template #notAuthenticated>
+    <button class="btn btn-primary" (click)="login()">Login (Angular)</button>
+  </ng-template>
+</div>
